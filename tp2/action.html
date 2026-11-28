@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résultat du formulaire · TP2</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="action.js"></script>
+</head>
+<body>
+  <main>
+    <a href="index.html" class="btn-primary">← Retour au formulaire</a>
+    <h1>Résultat du formulaire</h1>
+    <article id="result" hidden>
+      <p>Bonjour <strong><span id="firstname"></span> <span id="name"></span></strong>.</p>
+      <p>Date de naissance : <span id="birthday"></span></p>
+      <p>Adresse : <a id="address" target="_blank" rel="noopener noreferrer"></a></p>
+      <p>Courriel : <a id="email"></a></p>
+    </article>
+    <p id="empty">Remplissez le formulaire pour afficher vos coordonnées.</p>
+  </main>
+</body>
+</html>
