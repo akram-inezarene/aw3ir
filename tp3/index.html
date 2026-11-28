@@ -1,39 +1,80 @@
 <!doctype html>
-<html>
-
+<html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>TP3</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- Place favicon.ico in the root directory -->
-
-    <style>
-        body {
-            background-color: #e9ebee;
-            font-family: system, -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", sans-serif;
-            font-size: 16px;
-            margin: 0 auto;
-            max-width: 800px;
-        }
-    </style>
-
-    <!-- Code à dé-commenter si besoin de fichier CSS ou JS -->
-    <!--<link rel="stylesheet" href="style.css">-->
-    <!--<script src="main.js"></script>-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérifier ses coordonnées · TP3</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <script defer src="js/bootstrap.bundle.js"></script>
+  <script defer src="js/form-validation.js"></script>
 </head>
-
-<body>
-    <nav>
-        <a href="..">🏠 Index</a> / TP3
-    </nav>
-    <h1>tp3</h1>
-    <!-- Add your site or application content here -->
-    <p>Hello world! This is HTML5 Boilerplate.</p>
-    <img src="../galilee.png" alt="Logo Galilee" />
+<body class="bg-light">
+  <div class="container py-4">
+    <nav class="mb-4"><a href="../index.html">← Index des TP</a></nav>
+    <main>
+      <h1>Vérifier ses coordonnées</h1>
+      <p>Avec Bootstrap 5</p>
+      <form id="contact-form" class="mb-4" novalidate>
+        <div class="row mb-3">
+          <label for="name" class="col-sm-2 col-form-label">Nom</label>
+          <div class="col-sm-10">
+            <div class="input-group has-validation">
+              <input class="form-control" id="name" name="name" type="text" autocomplete="family-name" minlength="5" aria-describedby="name-error" required>
+              <span id="name-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label for="firstname" class="col-sm-2 col-form-label">Prénom</label>
+          <div class="col-sm-10">
+            <div class="input-group has-validation">
+              <input class="form-control" id="firstname" name="firstname" type="text" autocomplete="given-name" minlength="5" aria-describedby="firstname-error" required>
+              <span id="firstname-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label for="birthday" class="col-sm-2 col-form-label">Date de naissance</label>
+          <div class="col-sm-10">
+            <div class="input-group has-validation">
+              <input class="form-control" id="birthday" name="birthday" type="date" autocomplete="bday" aria-describedby="birthday-error" required>
+              <span id="birthday-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label for="address" class="col-sm-2 col-form-label">Adresse postale</label>
+          <div class="col-sm-10">
+            <div class="input-group has-validation">
+              <input class="form-control" id="address" name="address" type="text" autocomplete="street-address" minlength="5" aria-describedby="address-error" required>
+              <span id="address-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <label for="email" class="col-sm-2 col-form-label">Adresse mail</label>
+          <div class="col-sm-10">
+            <div class="input-group has-validation">
+              <input class="form-control" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+              <span id="email-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary offset-sm-2">Valider</button>
+      </form>
+    </main>
+    <div class="modal fade" id="feedback" tabindex="-1" aria-labelledby="feedback-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="feedback-title"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body" id="feedback-body"></div>
+          <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
-
 </html>
