@@ -1,41 +1,60 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta http-equiv="x-ua-compatible" content="ie=edge" />
-  <title>TP1</title>
-  <meta name="description" content="" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <!-- Place favicon.ico in the root directory -->
-
-  <style>
-    body {
-      background-color: #e9ebee;
-      font-family: system, -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", sans-serif;
-      font-size: 16px;
-      margin: 0 auto;
-      max-width: 800px;
-    }
-  </style>
-
-  <!-- Code à dé-commenter si besoin de fichier CSS ou JS -->
-  <!--<link rel="stylesheet" href="style.css">-->
-  <!--<script src="main.js"></script>-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV · Akram Inezarene</title>
+  <link rel="stylesheet" href="cv.css">
 </head>
-
 <body>
-  <nav>
-    <a href="..">🏠 Index</a> / TP1
-  </nav>
-  <h1>TP 1</h1>
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <img src="../galilee.png" alt="Logo Galilee" />
-
-  <h2><a href="experiences/index.html">Expériences</a></h2>
+  <main>
+    <nav><a href="../index.html">← Index des TP</a></nav>
+    <header>
+      <table aria-label="Identité">
+        <tbody>
+          <tr><th scope="row">Nom et prénom</th><td>Akram Inezarene</td></tr>
+          <tr><th scope="row">Établissement</th><td>Institut Galilée · Université Sorbonne Paris Nord</td></tr>
+        </tbody>
+      </table>
+      <h1>Étudiant en Master 2 · Systèmes et réseaux</h1>
+    </header>
+    <section>
+      <h1><a href="formations.html">Formations</a></h1>
+      <table aria-label="Formations">
+        <tbody>
+          <tr><th scope="row">En cours</th><td>Master Ingénierie et innovation en images et réseaux<br><a href="https://galilee.univ-paris13.fr/master/master-ingenierie-innovation-images-reseaux-m3ir/"><img src="../galilee.png" width="50" alt=""> Institut Galilée · Université Sorbonne Paris Nord</a></td></tr>
+          <tr><th scope="row">2024</th><td>Diplôme d’ingénieur en systèmes de télécommunications et réseaux<br><a href="https://inptic.edu.dz/">ENSTICP</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h1>Compétences</h1>
+      <table aria-label="Compétences techniques">
+        <tbody>
+          <tr><th scope="row">Réseaux</th><td>TCP/IP, VLAN, routage OSPF et BGP, Wireshark</td></tr>
+          <tr><th scope="row">Systèmes</th><td>Linux, Windows Server, Active Directory</td></tr>
+          <tr><th scope="row">Déploiement et supervision</th><td>Docker, Kubernetes, Jenkins, Prometheus, Grafana</td></tr>
+          <tr><th scope="row">Langues</th><td>Arabe, français et anglais</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h1><a href="experiences.html">Expériences</a></h1>
+      <table aria-label="Expériences">
+        <tbody>
+          <tr><th scope="row">Systèmes et réseaux</th><td>Administration système et réseau, après une première expérience en support informatique chez <a href="https://www.amana.dz/">Amana Assurance</a>.</td></tr>
+          <tr><th scope="row">Projet de fin d’études</th><td>Supervision d’un cluster K3s avec Prometheus et Grafana à l’<a href="https://inptic.edu.dz/">ENSTICP</a>.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h1>Centres d’intérêts</h1>
+      <table aria-label="Centres d’intérêts">
+        <tbody>
+          <tr><th scope="row">Informatique</th><td>Sécurité des réseaux, cloud et automatisation</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
 </body>
-
 </html>
