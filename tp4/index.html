@@ -1,39 +1,99 @@
 <!doctype html>
-<html>
-
+<html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>TP4</title>
-    <meta name="description" content="">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <!-- Place favicon.ico in the root directory -->
-
-    <style>
-        body {
-            background-color: #e9ebee;
-            font-family: system, -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", sans-serif;
-            font-size: 16px;
-            margin: 0 auto;
-            max-width: 800px;
-        }
-    </style>
-
-    <!-- Code à dé-commenter si besoin de fichier CSS ou JS -->
-    <!--<link rel="stylesheet" href="style.css">-->
-    <!--<script src="main.js"></script>-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnet de contacts · TP4</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <script defer src="js/bootstrap.bundle.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/gps.js"></script>
+  <script defer src="js/form-validation.js"></script>
 </head>
-
 <body>
-    <nav>
-        <a href="..">🏠 Index</a> / TP4
-    </nav>
-    <h1>TP4</h1>
-    <!-- Add your site or application content here -->
-    <p>Hello world! This is HTML5 Boilerplate.</p>
-    <img src="../galilee.png" alt="Logo Galilee" />
+  <div class="container py-4">
+    <nav class="mb-4"><a href="../index.html">← Index des TP</a></nav>
+    <main>
+      <h1>Ajouter un contact</h1>
+      <form id="contact-form" class="mb-4" novalidate>
+        <div class="row mb-3">
+          <label for="name" class="col-sm-2 col-form-label">Nom</label>
+          <div class="col-sm-9">
+            <div class="input-group has-validation">
+              <input class="form-control" id="name" name="name" type="text" autocomplete="family-name" minlength="5" aria-describedby="name-error" required>
+              <span id="name-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+          <small class="col-sm-1 col-form-label text-muted" data-count-for="name">0 car.</small>
+        </div>
+        <div class="row mb-3">
+          <label for="firstname" class="col-sm-2 col-form-label">Prénom</label>
+          <div class="col-sm-9">
+            <div class="input-group has-validation">
+              <input class="form-control" id="firstname" name="firstname" type="text" autocomplete="given-name" minlength="5" aria-describedby="firstname-error" required>
+              <span id="firstname-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+          <small class="col-sm-1 col-form-label text-muted" data-count-for="firstname">0 car.</small>
+        </div>
+        <div class="row mb-3">
+          <label for="birthday" class="col-sm-2 col-form-label">Date de naissance</label>
+          <div class="col-sm-9">
+            <div class="input-group has-validation">
+              <input class="form-control" id="birthday" name="birthday" type="date" autocomplete="bday" aria-describedby="birthday-error" required>
+              <span id="birthday-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+          <small class="col-sm-1 col-form-label text-muted" data-count-for="birthday">0 car.</small>
+        </div>
+        <div class="row mb-3">
+          <label for="address" class="col-sm-2 col-form-label">Adresse postale</label>
+          <div class="col-sm-9">
+            <div class="input-group has-validation">
+              <input class="form-control" id="address" name="address" type="text" autocomplete="street-address" minlength="5" aria-describedby="address-error" required>
+              <button id="gps" type="button" class="btn btn-outline-secondary" aria-label="Afficher ma position GPS sur la carte">GPS</button>
+              <span id="address-error" class="invalid-feedback"></span>
+            </div>
+            <div id="map" role="status"></div>
+          </div>
+          <small class="col-sm-1 col-form-label text-muted" data-count-for="address">0 car.</small>
+        </div>
+        <div class="row mb-3">
+          <label for="email" class="col-sm-2 col-form-label">Adresse mail</label>
+          <div class="col-sm-9">
+            <div class="input-group has-validation">
+              <input class="form-control" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+              <span id="email-error" class="invalid-feedback"></span>
+            </div>
+          </div>
+          <small class="col-sm-1 col-form-label text-muted" data-count-for="email">0 car.</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+        <button type="button" id="reset" class="btn btn-outline-secondary" disabled>Reset</button>
+      </form>
+      <section aria-labelledby="contacts-title">
+        <h2 id="contacts-title">Liste des contacts (<span id="total">0</span>)</h2>
+        <p id="storage-message" role="status"></p>
+        <div class="table-responsive">
+          <table class="table table-striped mb-0">
+            <thead><tr><th scope="col">Nom</th><th scope="col">Prénom</th><th scope="col">Naissance</th><th scope="col">Adresse</th><th scope="col">Courriel</th></tr></thead>
+            <tbody id="contacts"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div class="modal fade" id="feedback" tabindex="-1" aria-labelledby="feedback-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="feedback-title"></h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body" id="feedback-body"></div>
+          <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Fermer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
-
 </html>
